@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <h1 class="logo">To-Do List</h1>
+        <div class="header-actions">
+          <span class="user-info" id="userInfo">Xin chào</span>
+          <button class="btn-logout" onclick="handleLogout()">Đăng Xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>Danh Mục</h3>
+          <div class="category-list" id="categoryList"></div>
+          <div class="add-category">
+            <input
+              type="text"
+              id="newCategoryInput"
+              placeholder="Thêm danh mục mới"
+              class="input-category"
+            />
+            <button onclick="addCategory()" class="btn-add-category">+</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="add-task-section">
+          <h2>Thêm Công Việc Mới</h2>
+          <form id="taskForm" class="task-form">
+            <div class="form-row">
+              <input
+                type="text"
+                id="taskTitle"
+                placeholder="Tiêu đề công việc"
+                required
+              />
+              <textarea
+                id="taskDescription"
+                placeholder="Mô tả (tùy chọn)"
+                rows="2"
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <select id="taskCategory" required>
+                <option value="">Chọn danh mục</option>
+              </select>
+              <select id="taskPriority" required>
+                <option value="low">Ưu tiên: Thấp</option>
+                <option value="medium" selected>Ưu tiên: Trung bình</option>
+                <option value="high">Ưu tiên: Cao</option>
+              </select>
+              <select id="taskStatus" required>
+                <option value="todo" selected>Trạng thái: Sắp làm</option>
+                <option value="doing">Trạng thái: Đang làm</option>
+                <option value="done">Trạng thái: Hoàn thành</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Thêm Công Việc</button>
+          </form>
+        </div>
+
+        <div class="search-filter-section">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm kiếm công việc..."
+            onkeyup="handleSearch()"
+          />
+
+          <div class="filter-buttons">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              onclick="filterByStatus('all')"
+            >
+              Tất Cả
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="todo"
+              onclick="filterByStatus('todo')"
+            >
+              Sắp làm
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="doing"
+              onclick="filterByStatus('doing')"
+            >
+              Đang Làm
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="done"
+              onclick="filterByStatus('done')"
+            >
+              Hoàn Thành
+            </button>
+          </div>
+        </div>
+
+        <div class="tasks-section">
+          <div class="tasks-container" id="tasksContainer"></div>
+          <div class="no-tasks" id="noTasks">
+            <p>Không có công việc nào</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="editModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Chỉnh Sửa Công Việc</h3>
+          <button class="modal-close" onclick="closeEditModal()">
+            &times;
+          </button>
+        </div>
+        <form id="editForm" class="task-form">
+          <div class="form-row">
+            <input
+              type="text"
+              id="editTitle"
+              placeholder="Tiêu đề công việc"
+              required
+            />
+            <textarea
+              id="editDescription"
+              placeholder="Mô tả (tùy chọn)"
+              rows="2"
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <select id="editCategory" required></select>
+            <select id="editPriority" required>
+              <option value="low">Ưu tiên: Thấp</option>
+              <option value="medium">Ưu tiên: Trung bình</option>
+              <option value="high">Ưu tiên: Cao</option>
+            </select>
+            <select id="editStatus" required>
+              <option value="todo">Trạng thái: Sắp làm</option>
+              <option value="doing">Trạng thái: Đang làm</option>
+              <option value="done">Trạng thái: Hoàn thành</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Cập Nhật</button>
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="closeEditModal()"
+            >
+              Hủy
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./auth/auth.js?v=2"></script>
+    <script src="./main.js?v=2"></script>
+  </body>
+</html>
